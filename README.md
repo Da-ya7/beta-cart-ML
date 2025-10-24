@@ -1,80 +1,149 @@
-# Product Classification AI - Streamlit Frontend
+# Product Classification AI with User Authentication
 
-A beautiful web interface for the product classification AI model that can identify different types of products including phones, watches, smart watches, steel watches, and water bottles.
+A multi-user AI-powered product classification system built with Streamlit, PyTorch, and SQLite. Users can register, login, and use the AI model to classify product images with their requests and predictions stored in a database.
 
 ## Features
 
-- 🎨 Modern and intuitive user interface
-- 📤 Easy image upload functionality
-- 🤖 Real-time AI predictions
-- 📊 Confidence score visualization for all categories
-- 🎯 High accuracy product classification
+### 🔐 User Authentication
+- **User Registration**: Create an account with username and password
+- **Secure Login**: SHA-256 password hashing for security
+- **Session Management**: Persistent user sessions
+- **Multi-user Support**: Multiple users can use the system independently
 
-## Supported Products
+### 🤖 AI Model Integration
+- **Product Classification**: Classifies images into 5 categories:
+  - Phone
+  - Smart Watch
+  - Steel Watch
+  - Watch
+  - Water Bottle
+- **Confidence Scores**: Shows prediction confidence for all classes
+- **Real-time Predictions**: Instant image analysis using ResNet18
 
-- 📱 Phone
-- ⌚ Smart Watch
-- 🕰️ Steel Watch
-- ⌚ Watch
-- 🍶 Water Bottle
+### 💾 Database Storage
+- **User Management**: All users stored in SQLite database
+- **Prediction Logging**: Every AI request and response is logged
+- **User Tracking**: Each prediction is linked to the requesting user
+- **Prediction History**: Users can view their past predictions
+- **Statistics**: Track total predictions per user
 
-## Prerequisites
+## Database Schema
 
-- Python 3.7 or higher
-- The trained model file: `product_resnet.pth` (must be in the same directory)
+### Tables:
+1. **users**: User credentials and information
+2. **predictions**: AI model predictions with user linkage
+3. **sessions**: User session management
+4. **user_stats**: User statistics and metrics
 
 ## Installation
 
-1. Install the required dependencies:
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd beta-cart-ML-main
+```
+
+2. Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
+3. Ensure you have the trained model file:
+```
+product_resnet.pth
+```
+
 ## Usage
 
-1. Make sure `product_resnet.pth` is in the same directory as `app.py`
-
-2. Run the Streamlit app:
+1. Run the Streamlit app:
 ```bash
 streamlit run app.py
 ```
 
-3. Your browser will automatically open with the application (usually at http://localhost:8501)
+2. Open your browser and navigate to `http://localhost:8501`
 
-4. Upload an image of a product and see the AI prediction!
+3. **Sign Up**: Create a new account with username and password
+
+4. **Login**: Use your credentials to access the AI model
+
+5. **Upload Image**: Upload a product image for classification
+
+6. **View History**: Check your previous predictions in the history tab
 
 ## How It Works
 
-The application uses a ResNet18 deep learning model trained on product images. When you upload an image:
+### User Flow:
+1. User registers/logs in
+2. User uploads a product image
+3. Image is sent to the AI model
+4. Model processes the image and returns predictions
+5. Prediction is stored in database with user ID
+6. User can view their prediction history
 
-1. The image is preprocessed (resized to 224x224 and normalized)
-2. The model analyzes the image
-3. Returns the predicted product category with confidence scores
-4. Displays detailed confidence percentages for all categories
+### Database Flow:
+```
+User Request → Authentication → AI Model → Prediction
+                    ↓                          ↓
+              User Database            Predictions Database
+```
 
-## Model Details
+## File Structure
 
-- **Architecture**: ResNet18 (pre-trained on ImageNet, fine-tuned for product classification)
-- **Input Size**: 224x224 pixels
-- **Output Classes**: 5 product categories
-- **Framework**: PyTorch
+```
+beta-cart-ML-main/
+├── app.py                          # Main Streamlit application
+├── database.py                     # Database operations and management
+├── product_resnet.pth              # Trained ResNet18 model
+├── requirements.txt                # Python dependencies
+├── README.md                       # This file
+└── product_classification.db       # SQLite database (auto-generated)
+```
+
+## Key Features
+
+### For Users:
+- ✅ Secure authentication system
+- ✅ Personal prediction history
+- ✅ User statistics dashboard
+- ✅ Easy-to-use interface
+
+### For Administrators:
+- ✅ Centralized user management
+- ✅ All predictions logged and traceable
+- ✅ User activity tracking
+- ✅ Scalable database design
+
+## Security
+
+- Passwords are hashed using SHA-256
+- SQL injection protection through parameterized queries
+- Session state management for secure user sessions
+
+## Technologies Used
+
+- **Frontend**: Streamlit
+- **AI Model**: PyTorch (ResNet18)
+- **Database**: SQLite3
+- **Authentication**: Custom implementation with SHA-256
+- **Image Processing**: PIL (Pillow)
+
+## Future Enhancements
+
+- Admin dashboard for user management
+- Model retraining interface
+- Image upload history with thumbnails
+- Export prediction reports
+- API endpoint for programmatic access
+- Email verification
+- Password reset functionality
 
 ## Notes
 
-- For best results, upload clear images with the product clearly visible
-- Supported image formats: JPG, JPEG, PNG
-- The model works on CPU, no GPU required for inference
+- The database file `product_classification.db` will be automatically created on first run
+- Each user's predictions are private and only visible to them
+- The AI model should be retrained with transfer learning (pretrained=True) for better accuracy on diverse images
 
-## Troubleshooting
+## Support
 
-If you encounter any issues:
-
-1. Make sure all dependencies are installed: `pip install -r requirements.txt`
-2. Verify that `product_resnet.pth` is in the same directory as `app.py`
-3. Check that your Python version is 3.7 or higher
-4. If the app doesn't open automatically, navigate to http://localhost:8501 in your browser
-
----
-
-Made with ❤️ using Streamlit and PyTorch
+For issues or questions, please create an issue in the repository.
 
