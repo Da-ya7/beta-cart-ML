@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Database Viewer - View contents of the product classification database
-"""
+
 
 import sqlite3
 import os
@@ -18,7 +16,7 @@ if sys.platform == 'win32':
 DB_FILE = 'product_classification.db'
 
 def print_separator(title=""):
-    """Print a nice separator"""
+   
     if title:
         print(f"\n{'='*70}")
         print(f"  {title}")
@@ -27,7 +25,7 @@ def print_separator(title=""):
         print('='*70)
 
 def check_database_exists():
-    """Check if database file exists"""
+    
     if not os.path.exists(DB_FILE):
         print(f"❌ Database file '{DB_FILE}' not found!")
         print(f"   Run the app first to create the database: streamlit run app.py")
@@ -35,13 +33,13 @@ def check_database_exists():
     return True
 
 def get_connection():
-    """Get database connection"""
+    
     conn = sqlite3.connect(DB_FILE)
     conn.row_factory = sqlite3.Row
     return conn
 
 def view_all_users():
-    """Display all users in the database"""
+    
     print_separator("👥 ALL USERS")
     
     conn = get_connection()

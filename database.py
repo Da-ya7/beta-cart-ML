@@ -10,17 +10,17 @@ class Database:
         self.init_database()
     
     def get_connection(self):
-        """Create a database connection"""
+        
         conn = sqlite3.connect(self.db_name, check_same_thread=False)
         conn.row_factory = sqlite3.Row
         return conn
     
     def init_database(self):
-        """Initialize the database with required tables"""
+        
         conn = self.get_connection()
         cursor = conn.cursor()
         
-        # Users table
+        
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS users (
                 user_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -32,7 +32,7 @@ class Database:
             )
         ''')
         
-        # Predictions table - stores all AI model requests and responses
+        
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS predictions (
                 prediction_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -46,7 +46,7 @@ class Database:
             )
         ''')
         
-        # Sessions table - for managing user sessions
+        
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS sessions (
                 session_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -58,7 +58,7 @@ class Database:
             )
         ''')
         
-        # User statistics table
+        
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS user_stats (
                 user_id INTEGER PRIMARY KEY,
@@ -72,11 +72,11 @@ class Database:
         conn.close()
     
     def hash_password(self, password):
-        """Hash a password for secure storage"""
+        
         return hashlib.sha256(password.encode()).hexdigest()
     
     def create_user(self, username, password, email=None):
-        """Create a new user"""
+        
         try:
             conn = self.get_connection()
             cursor = conn.cursor()
@@ -90,7 +90,7 @@ class Database:
             
             user_id = cursor.lastrowid
             
-            # Initialize user stats
+            
             cursor.execute('''
                 INSERT INTO user_stats (user_id, total_predictions)
                 VALUES (?, 0)
@@ -105,7 +105,7 @@ class Database:
             return False, f"Error creating user: {str(e)}"
     
     def authenticate_user(self, username, password):
-        """Authenticate a user"""
+
         try:
             conn = self.get_connection()
             cursor = conn.cursor()
@@ -121,7 +121,7 @@ class Database:
             user = cursor.fetchone()
             
             if user:
-                # Update last login
+                
                 cursor.execute('''
                     UPDATE users
                     SET last_login = CURRENT_TIMESTAMP
@@ -143,12 +143,12 @@ class Database:
             return False, f"Authentication error: {str(e)}"
     
     def log_prediction(self, user_id, image_name, predicted_class, confidence_score, all_probabilities):
-        """Log a prediction request to the database"""
+        
         try:
             conn = self.get_connection()
             cursor = conn.cursor()
             
-            # Convert probabilities dict to JSON string
+            
             probs_json = json.dumps(all_probabilities)
             
             cursor.execute('''
@@ -157,7 +157,7 @@ class Database:
                 VALUES (?, ?, ?, ?, ?)
             ''', (user_id, image_name, predicted_class, confidence_score, probs_json))
             
-            # Update user stats
+            
             cursor.execute('''
                 UPDATE user_stats
                 SET total_predictions = total_predictions + 1,
@@ -206,7 +206,7 @@ class Database:
             return []
     
     def get_user_stats(self, user_id):
-        """Get statistics for a user"""
+        
         try:
             conn = self.get_connection()
             cursor = conn.cursor()
@@ -231,7 +231,7 @@ class Database:
             return None
     
     def get_all_users_count(self):
-        """Get total number of registered users"""
+        
         try:
             conn = self.get_connection()
             cursor = conn.cursor()
@@ -246,7 +246,7 @@ class Database:
             return 0
     
     def get_total_predictions_count(self):
-        """Get total number of predictions across all users"""
+        
         try:
             conn = self.get_connection()
             cursor = conn.cursor()
